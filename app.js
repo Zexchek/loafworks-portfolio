@@ -1,0 +1,10 @@
+'use strict';
+const menu=document.querySelector('.menu'),nav=document.querySelector('.site-nav');
+menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true'; menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);});
+nav.addEventListener('click',e=>{if(e.target.matches('a')){nav.classList.remove('open'); menu.setAttribute('aria-expanded','false')}});
+const buttons=[...document.querySelectorAll('[data-filter]')], cards=[...document.querySelectorAll('article[data-animal]')];
+buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});cards.forEach(c=>c.hidden=b.dataset.filter!=='all'&&!c.dataset.animal.split(' ').includes(b.dataset.filter))}));
+const service=document.querySelector('#service'),pet=document.querySelector('#pet');
+document.querySelectorAll('.select-service').forEach(b=>b.addEventListener('click',()=>{service.value=b.dataset.service;const animal=b.closest('article').dataset.animal;if(animal==='dog')pet.value='Собака';else if(animal==='cat')pet.value='Кошка';document.querySelector('#booking').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});service.focus({preventScroll:true});}));
+const date=document.querySelector('#date');const today=new Date();date.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+document.querySelector('#bookingForm').addEventListener('submit',e=>{e.preventDefault();const result=document.querySelector('#confirmation');result.textContent='Демо-заявка: '+pet.value+' · '+service.value+' · '+date.value+' · '+document.querySelector('#time').value+'. Ничего не отправлено.';result.hidden=false;});
